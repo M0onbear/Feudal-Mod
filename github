@@ -1,4 +1,3 @@
-yaml
 name: build
 on: [push, workflow_dispatch]
 jobs:
@@ -13,8 +12,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.6
-      - run: gradle build
+      - name: Build
+        run: |
+          FILE=$(find . -name build.gradle -not -path './.git/*' | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "No build.gradle found. Repository contents:"
+            find . -not -path './.git/*' | head -n 100
+            exit 1
+          fi
+          DIR=$(dirname "$FILE")
+          echo "Building in $DIR"
+          cd "$DIR"
+          gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: feudalrealms-jar
-          path: build/libs/*.jar
+          path: "**/build/libs/*.jar"
