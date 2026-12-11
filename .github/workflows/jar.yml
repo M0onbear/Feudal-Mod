@@ -26,8 +26,15 @@ jobs:
             DIR=$(dirname "$FILE")
           fi
           echo "Building in $DIR"
+          if [ "$DIR" != "." ] && [ -d src ]; then
+            echo "Merging top-level src into $DIR/src"
+            cp -r src/. "$DIR/src/"
+          fi
+          echo "Top level contains:"
+          ls
+          echo "Sources:"
+          ls "$DIR/src/main/java/com/feudalrealms"
           cd "$DIR"
-          ls src/main/java/com/feudalrealms
           gradle build
       - uses: actions/upload-artifact@v4
         with:
