@@ -14,15 +14,20 @@ jobs:
           gradle-version: 8.6
       - name: Build
         run: |
-          FILE=$(find . -name build.gradle -not -path './.git/*' | head -n 1)
-          if [ -z "$FILE" ]; then
-            echo "No build.gradle found. Repository contents:"
-            find . -not -path './.git/*' | head -n 100
-            exit 1
+          if [ -f build.gradle ]; then
+            DIR=.
+          else
+            FILE=$(find . -name build.gradle -not -path './.git/*' | head -n 1)
+            if [ -z "$FILE" ]; then
+              echo "No build.gradle found. Repository contents:"
+              find . -not -path './.git/*' | head -n 100
+              exit 1
+            fi
+            DIR=$(dirname "$FILE")
           fi
-          DIR=$(dirname "$FILE")
           echo "Building in $DIR"
           cd "$DIR"
+          ls src/main/java/com/feudalrealms
           gradle build
       - uses: actions/upload-artifact@v4
         with:
