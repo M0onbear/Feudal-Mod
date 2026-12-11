@@ -13,7 +13,8 @@ jobs:
         with:
           gradle-version: 8.6
       - run: gradle build
+        working-directory: feudalrealms
       - uses: actions/upload-artifact@v4
         with:
           name: feudalrealms-jar
-          path: build/libs/*.jar
+          path: feudalrealms/build/libs/*.jar
